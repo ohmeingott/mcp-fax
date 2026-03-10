@@ -1,6 +1,7 @@
 import { Hero } from "./components/Hero.js";
 import { HowItWorks } from "./components/HowItWorks.js";
 import { CodeExamples } from "./components/CodeExamples.js";
+import { Pricing } from "./components/Pricing.js";
 
 export default function App() {
   return (
@@ -18,6 +19,7 @@ export default function App() {
       <Hero />
       <HowItWorks />
       <CodeExamples />
+      <Pricing />
     </div>
   );
 }
