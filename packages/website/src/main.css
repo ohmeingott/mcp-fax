@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+@theme {
+  --color-accent: #111111;
+  --color-accent-light: #374151;
+  --color-surface: #f9fafb;
+  --color-border: #e5e7eb;
+}
