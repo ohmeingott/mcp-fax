@@ -1,0 +1,30 @@
+# MCP Fax
+
+> Fax API for AI Agents. Send faxes to any German fax number via REST API or MCP protocol.
+
+## API
+
+The MCP Fax API allows you to send faxes programmatically. Base URL: https://api.mcpfax.dev
+
+### Send a Fax
+POST /v1/fax/send
+- to: German fax number in +49 format
+- document: base64-encoded PDF
+- filename: optional filename
+
+### Check Status
+GET /v1/fax/:id
+Returns delivery status: queued, sending, delivered, or failed.
+
+### MCP Integration
+Install: npx @mcp-fax/server
+Configure with MCP_FAX_API_KEY environment variable.
+Tools: send_fax, check_fax_status, list_faxes
+
+## Pricing
+€0.99 per fax. First 3 faxes free. No subscription required.
+
+## Links
+- API Docs: https://mcpfax.dev/docs
+- GitHub: https://github.com/mcp-fax
+- npm: https://npmjs.com/package/@mcp-fax/server
