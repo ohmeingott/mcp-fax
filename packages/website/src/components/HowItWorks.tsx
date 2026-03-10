@@ -1,46 +1,40 @@
-const steps = [
-  {
-    number: "1",
-    title: "Get your API key",
-    description: "Sign up and grab your API key. Takes 30 seconds.",
-    icon: "🔑",
-  },
-  {
-    number: "2",
-    title: "Send a PDF",
-    description: "POST your base64-encoded PDF with the recipient's fax number.",
-    icon: "📄",
-  },
-  {
-    number: "3",
-    title: "Fax delivered",
-    description: "We handle the transmission. Poll for status or just fire and forget.",
-    icon: "✅",
-  },
+import { KeyRound, FileUp, CircleCheckBig, type LucideIcon } from "lucide-react";
+import { useTranslation } from "../i18n/LanguageContext.js";
+
+const steps: { number: string; key: "step1" | "step2" | "step3"; icon: LucideIcon }[] = [
+  { number: "1", key: "step1", icon: KeyRound },
+  { number: "2", key: "step2", icon: FileUp },
+  { number: "3", key: "step3", icon: CircleCheckBig },
 ];
 
 export function HowItWorks() {
+  const { t } = useTranslation();
+
   return (
-    <section id="how-it-works" className="px-6 py-24 max-w-4xl mx-auto">
-      <h2 className="text-3xl font-bold text-accent text-center mb-4">
-        How it works
+    <section id="how-it-works" className="px-4 sm:px-6 py-16 sm:py-24 max-w-4xl mx-auto">
+      <h2 className="text-2xl sm:text-3xl font-bold text-accent text-center mb-3 sm:mb-4">
+        {t("howItWorks.title")}
       </h2>
-      <p className="text-accent-light text-center mb-16 max-w-xl mx-auto">
-        Three steps. No fax machine required.
+      <p className="text-sm sm:text-base text-accent-light text-center mb-10 sm:mb-16 max-w-xl mx-auto">
+        {t("howItWorks.subtitle")}
       </p>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 sm:gap-8">
         {steps.map((step) => (
           <div key={step.number} className="text-center">
-            <div className="text-4xl mb-4">{step.icon}</div>
+            <div className="flex justify-center mb-4">
+              <div className="w-12 h-12 rounded-xl bg-surface flex items-center justify-center">
+                <step.icon className="w-6 h-6 text-accent" strokeWidth={1.5} />
+              </div>
+            </div>
             <div className="text-xs font-medium text-accent-light uppercase tracking-wider mb-2">
-              Step {step.number}
+              {t("howItWorks.step")} {step.number}
             </div>
             <h3 className="text-lg font-semibold text-accent mb-2">
-              {step.title}
+              {t(`howItWorks.${step.key}.title`)}
             </h3>
-            <p className="text-sm text-accent-light leading-relaxed">
-              {step.description}
+            <p className="text-sm text-accent-light leading-relaxed max-w-xs mx-auto">
+              {t(`howItWorks.${step.key}.desc`)}
             </p>
           </div>
         ))}

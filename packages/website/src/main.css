@@ -11,3 +11,12 @@
   --color-surface: #f9fafb;
   --color-border: #e5e7eb;
 }
+
+/* Hide scrollbar on tab bars */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

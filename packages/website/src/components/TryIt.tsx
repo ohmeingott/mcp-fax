@@ -1,8 +1,10 @@
 import { useState, useRef } from "react";
+import { useTranslation } from "../i18n/LanguageContext.js";
 
 type Status = "idle" | "uploading" | "sending" | "success" | "error";
 
 export function TryIt() {
+  const { t } = useTranslation();
   const [faxNumber, setFaxNumber] = useState("+49 ");
   const [apiKey, setApiKey] = useState("");
   const [fileName, setFileName] = useState("");
@@ -17,13 +19,13 @@ export function TryIt() {
 
     if (file.type !== "application/pdf") {
       setStatus("error");
-      setResult("Please select a PDF file.");
+      setResult(t("tryIt.error.pdfOnly"));
       return;
     }
 
     if (file.size > 10 * 1024 * 1024) {
       setStatus("error");
-      setResult("File must be under 10MB.");
+      setResult(t("tryIt.error.tooLarge"));
       return;
     }
 
@@ -40,7 +42,7 @@ export function TryIt() {
     };
     reader.onerror = () => {
       setStatus("error");
-      setResult("Failed to read file.");
+      setResult(t("tryIt.error.readFailed"));
     };
     reader.readAsDataURL(file);
   }
@@ -48,17 +50,17 @@ export function TryIt() {
   async function handleSend() {
     if (!apiKey.trim()) {
       setStatus("error");
-      setResult("Please enter your API key.");
+      setResult(t("tryIt.error.noApiKey"));
       return;
     }
     if (!fileBase64) {
       setStatus("error");
-      setResult("Please select a PDF file.");
+      setResult(t("tryIt.error.pdfOnly"));
       return;
     }
     if (!faxNumber.trim() || !faxNumber.startsWith("+49")) {
       setStatus("error");
-      setResult("Please enter a valid German fax number (+49...).");
+      setResult(t("tryIt.error.invalidNumber"));
       return;
     }
 
@@ -88,56 +90,56 @@ export function TryIt() {
       }
 
       setStatus("success");
-      setResult(`Fax queued! ID: ${data.id}`);
-    } catch (err) {
+      setResult(t("tryIt.success", { id: data.id }));
+    } catch {
       setStatus("error");
-      setResult("Network error. Is the API running?");
+      setResult(t("tryIt.error.network"));
     }
   }
 
   return (
-    <section id="try-it" className="px-6 py-24 bg-surface">
+    <section id="try-it" className="px-4 sm:px-6 py-16 sm:py-24 bg-surface">
       <div className="max-w-lg mx-auto">
-        <h2 className="text-3xl font-bold text-accent text-center mb-4">
-          Send a fax
+        <h2 className="text-2xl sm:text-3xl font-bold text-accent text-center mb-3 sm:mb-4">
+          {t("tryIt.title")}
         </h2>
-        <p className="text-accent-light text-center mb-12">
-          Try it right here. Upload a PDF and send.
+        <p className="text-sm sm:text-base text-accent-light text-center mb-8 sm:mb-12">
+          {t("tryIt.subtitle")}
         </p>
 
-        <div className="bg-white rounded-xl border border-border p-8 space-y-5">
+        <div className="bg-white rounded-xl border border-border p-5 sm:p-8 space-y-4 sm:space-y-5">
           {/* API Key */}
           <div>
             <label className="block text-sm font-medium text-accent mb-1.5">
-              API Key
+              {t("tryIt.label.apiKey")}
             </label>
             <input
               type="password"
               placeholder="mfx_sk_..."
               value={apiKey}
               onChange={(e) => setApiKey(e.target.value)}
-              className="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-accent placeholder:text-gray-400 focus:outline-none focus:border-accent transition-colors"
+              className="w-full px-3 sm:px-4 py-2.5 border border-border rounded-lg text-sm text-accent placeholder:text-gray-400 focus:outline-none focus:border-accent transition-colors"
             />
           </div>
 
           {/* Fax Number */}
           <div>
             <label className="block text-sm font-medium text-accent mb-1.5">
-              Fax Number
+              {t("tryIt.label.faxNumber")}
             </label>
             <input
               type="tel"
               placeholder="+49 30 12345678"
               value={faxNumber}
               onChange={(e) => setFaxNumber(e.target.value)}
-              className="w-full px-4 py-2.5 border border-border rounded-lg text-sm text-accent placeholder:text-gray-400 focus:outline-none focus:border-accent transition-colors"
+              className="w-full px-3 sm:px-4 py-2.5 border border-border rounded-lg text-sm text-accent placeholder:text-gray-400 focus:outline-none focus:border-accent transition-colors"
             />
           </div>
 
           {/* PDF Upload */}
           <div>
             <label className="block text-sm font-medium text-accent mb-1.5">
-              PDF Document
+              {t("tryIt.label.pdf")}
             </label>
             <input
               ref={fileInputRef}
@@ -149,13 +151,13 @@ export function TryIt() {
             <button
               type="button"
               onClick={() => fileInputRef.current?.click()}
-              className="w-full px-4 py-2.5 border border-dashed border-border rounded-lg text-sm text-accent-light hover:border-accent hover:text-accent transition-colors cursor-pointer"
+              className="w-full px-3 sm:px-4 py-2.5 border border-dashed border-border rounded-lg text-sm text-accent-light hover:border-accent hover:text-accent transition-colors cursor-pointer"
             >
               {status === "uploading"
-                ? "Reading file..."
+                ? t("tryIt.reading")
                 : fileName
                   ? `${fileName} (${(fileBase64.length * 3 / 4 / 1024).toFixed(0)} KB)`
-                  : "Click to select a PDF (max 10MB)"}
+                  : t("tryIt.selectPdf")}
             </button>
           </div>
 
@@ -165,7 +167,7 @@ export function TryIt() {
             disabled={status === "sending" || status === "uploading"}
             className="w-full py-3 bg-accent text-white rounded-lg font-medium text-sm hover:bg-accent-light transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {status === "sending" ? "Sending..." : "Send Fax"}
+            {status === "sending" ? t("tryIt.sending") : t("tryIt.send")}
           </button>
 
           {/* Result */}

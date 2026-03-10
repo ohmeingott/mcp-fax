@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useTranslation } from "../i18n/LanguageContext.js";
 
 const tabs = ["curl", "Node.js", "Python", "MCP Config"] as const;
 
@@ -65,25 +66,26 @@ print(fax["id"])  # "fax_abc123"`,
 
 export function CodeExamples() {
   const [active, setActive] = useState<(typeof tabs)[number]>("curl");
+  const { t } = useTranslation();
 
   return (
-    <section id="code-examples" className="px-6 py-24 bg-surface">
+    <section id="code-examples" className="px-4 sm:px-6 py-16 sm:py-24 bg-surface">
       <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl font-bold text-accent text-center mb-4">
-          Code examples
+        <h2 className="text-2xl sm:text-3xl font-bold text-accent text-center mb-3 sm:mb-4">
+          {t("codeExamples.title")}
         </h2>
-        <p className="text-accent-light text-center mb-12 max-w-xl mx-auto">
-          Works with any language. Or just configure your MCP client.
+        <p className="text-sm sm:text-base text-accent-light text-center mb-8 sm:mb-12 max-w-xl mx-auto">
+          {t("codeExamples.subtitle")}
         </p>
 
         <div className="bg-white rounded-xl border border-border overflow-hidden">
-          {/* Tab bar */}
-          <div className="flex border-b border-border">
+          {/* Tab bar — scrollable on mobile */}
+          <div className="flex overflow-x-auto border-b border-border scrollbar-hide">
             {tabs.map((tab) => (
               <button
                 key={tab}
                 onClick={() => setActive(tab)}
-                className={`px-5 py-3 text-sm font-medium transition-colors ${
+                className={`px-4 sm:px-5 py-2.5 sm:py-3 text-sm font-medium transition-colors whitespace-nowrap shrink-0 ${
                   active === tab
                     ? "text-accent border-b-2 border-accent"
                     : "text-accent-light hover:text-accent"
@@ -95,7 +97,7 @@ export function CodeExamples() {
           </div>
 
           {/* Code block */}
-          <pre className="p-6 overflow-x-auto text-sm leading-relaxed font-[family-name:var(--font-mono)]">
+          <pre className="p-4 sm:p-6 overflow-x-auto text-xs sm:text-sm leading-relaxed font-[family-name:var(--font-mono)]">
             <code className="text-accent">{examples[active]}</code>
           </pre>
         </div>
