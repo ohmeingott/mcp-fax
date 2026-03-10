@@ -1,6 +1,7 @@
 import { Hero } from "./components/Hero.js";
 import { HowItWorks } from "./components/HowItWorks.js";
 import { CodeExamples } from "./components/CodeExamples.js";
+import { TryIt } from "./components/TryIt.js";
 import { Pricing } from "./components/Pricing.js";
 import { Footer } from "./components/Footer.js";
 
@@ -20,6 +21,7 @@ export default function App() {
       <Hero />
       <HowItWorks />
       <CodeExamples />
+      <TryIt />
       <Pricing />
       <Footer />
     </div>
