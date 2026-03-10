@@ -1,0 +1,27 @@
+{
+  "name": "@mcp-fax/server",
+  "version": "0.1.0",
+  "description": "MCP server for sending faxes to German numbers via MCP Fax API",
+  "type": "module",
+  "bin": {
+    "mcp-fax": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.1.0"
+  }
+}
