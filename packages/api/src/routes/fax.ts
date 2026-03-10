@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { z } from "zod";
 import { zValidator } from "@hono/zod-validator";
 import { isValidGermanFaxNumber, isValidBase64Pdf } from "@mcp-fax/shared";
+import type { FaxStatus } from "@mcp-fax/shared";
 import type { SipgateService } from "../services/sipgate.js";
 
 const sendFaxSchema = z.object({
@@ -10,7 +11,7 @@ const sendFaxSchema = z.object({
   filename: z.string().optional(),
 });
 
-function mapSipgateStatus(status: string): string {
+function mapSipgateStatus(status: string): FaxStatus {
   switch (status) {
     case "PENDING":
       return "queued";
@@ -103,9 +104,17 @@ export function faxRoutes(sipgate: SipgateService) {
         completed_at: status === "delivered" || status === "failed" ? new Date().toISOString() : undefined,
       });
     } catch (err) {
+      const message = err instanceof Error ? err.message : "Unknown error";
+      if (message.includes("404")) {
+        return c.json(
+          { error: { code: "not_found", message: "Fax not found" } },
+          404,
+        );
+      }
+      c.header("Retry-After", "30");
       return c.json(
-        { error: { code: "not_found", message: "Fax not found" } },
-        404,
+        { error: { code: "upstream_error", message: "Failed to retrieve fax status" } },
+        503,
       );
     }
   });

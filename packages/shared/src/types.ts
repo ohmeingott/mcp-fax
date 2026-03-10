@@ -10,7 +10,7 @@ export interface FaxResponse {
   id: string;
   status: FaxStatus;
   pages?: number;
-  created_at: string;
+  created_at?: string;
   completed_at?: string;
 }
 

@@ -5,6 +5,7 @@ interface RateLimitConfig {
   windowMs: number;
 }
 
+// In-memory only. Entries are lazily cleaned on next request. Replace with Redis in Phase 2.
 const counters = new Map<string, { count: number; resetAt: number }>();
 
 export function rateLimiter(config: RateLimitConfig): MiddlewareHandler {
